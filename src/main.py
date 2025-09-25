@@ -5,9 +5,15 @@ from src.controllers.user_controller import UserController
 
 app = FastAPI()
 logger = ApplicationLogger().get_logger("main")
-user = UserController()
+controller = UserController()
 
-@app.get("/")
-def main():
-    logger.info("main - initialized")
-    return {"message": user.getAllUsers()}    
+@app.post("/users/register")
+def register_user(user: Union[dict, None] = None):
+    logger.info("Main - Register User Endpoint")
+    return controller.register_user(user)
+
+@app.get("/users")
+def get_all_users():
+    logger.info("Main - Get All Users Endpoint")
+    return controller.get_all_users()   
+
