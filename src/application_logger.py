@@ -4,7 +4,6 @@ class ApplicationLogger:
     _default_log_level = logging.INFO
 
     def __init__(self):
-        # Configuração global básica (você pode customizar formato e nível)
         logging.basicConfig(
             level=self._default_log_level,
             format="%(asctime)s [%(levelname)s] [%(classname)s] %(message)s",

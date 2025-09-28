@@ -1,19 +1,7 @@
-from typing import Union
 from fastapi import FastAPI
 from src.application_logger import ApplicationLogger
-from src.controllers.user_controller import UserController
+from  src.routes.user_routes import user_routes
 
 app = FastAPI()
-logger = ApplicationLogger().get_logger("main")
-controller = UserController()
-
-@app.post("/users/register")
-def register_user(user: Union[dict, None] = None):
-    logger.info("Main - Register User Endpoint")
-    return controller.register_user(user)
-
-@app.get("/users")
-def get_all_users():
-    logger.info("Main - Get All Users Endpoint")
-    return controller.get_all_users()   
-
+logger = ApplicationLogger().get_logger("MAIN")
+app.include_router(user_routes)
